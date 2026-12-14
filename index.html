@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI-TECHNOCRATS | Intelligent Systems, Python &amp; Networking</title>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
   <!-- Google Fonts: Space Grotesk & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
@@ -45,9 +49,14 @@
   </script>
 
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
       background-color: #050816;
       color: #F1F5F9;
+      min-height: 100vh;
       overflow-x: hidden;
       margin: 0;
       padding: 0;
@@ -60,6 +69,7 @@
       border-radius: 9999px;
     }
 
+    /* Non-blocking animated neural background canvas */
     #neural-canvas {
       position: fixed;
       inset: 0;
@@ -69,6 +79,7 @@
       pointer-events: none;
     }
 
+    /* Ambient Glow Blobs */
     .ambient-glow {
       position: fixed;
       border-radius: 50%;
@@ -78,26 +89,28 @@
       pointer-events: none;
     }
 
+    /* Glassmorphism Cards */
     .glass-card {
-      background: rgba(11, 17, 32, 0.68);
+      background: rgba(11, 17, 32, 0.74);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .glass-card:hover {
-      border-color: rgba(34, 211, 238, 0.35);
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.14);
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.16);
     }
 
     .glass-nav {
-      background: rgba(5, 8, 22, 0.82);
+      background: rgba(5, 8, 22, 0.86);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
+    /* Glowing Gradient Typography */
     .text-gradient {
       background: linear-gradient(135deg, #22D3EE 0%, #818CF8 50%, #C084FC 100%);
       -webkit-background-clip: text;
@@ -105,6 +118,7 @@
       background-clip: text;
     }
 
+    /* Primary Glow Button */
     .btn-glow {
       background: linear-gradient(135deg, #06B6D4 0%, #6366F1 55%, #8B5CF6 100%);
       box-shadow: 0 0 22px rgba(99, 102, 241, 0.38);
@@ -115,15 +129,17 @@
       box-shadow: 0 0 32px rgba(6, 182, 212, 0.55);
     }
 
+    /* Guaranteed Visible Section Class */
     .reveal {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 0.6s ease, transform 0.6s ease;
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      visibility: visible !important;
     }
 
+    /* Filter Pill Active State */
     .pill-active {
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(139, 92, 246, 0.28)) !important;
-      border-color: rgba(34, 211, 238, 0.6) !important;
+      border-color: rgba(34, 211, 238, 0.65) !important;
       color: #FFFFFF !important;
     }
 
@@ -290,333 +306,4 @@
     </section>
 
     <!-- 4. ABOUT US / BIO SECTION -->
-    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      <div class="text-center mb-12">
-        <span class="text-cyan-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Who We Are</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">About <span class="text-gradient">AI-TECHNOCRATS</span></h2>
-        <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
-          Founded by passionate innovators, AI-Technocrats unites full-stack developers, Python programming specialists, network engineers, and creative hosts under one roof to turn ambitious ideas into scalable, intelligent reality.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 glass-card rounded-3xl p-7 flex flex-col justify-between">
-          <div>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/30 flex items-center justify-center mb-5">
-              <i class="fa-solid fa-microchip text-cyan-300 text-xl"></i>
-            </div>
-            <h3 class="font-display text-2xl font-bold text-white mb-3">Our Vision &amp; Mission</h3>
-            <p class="text-slate-300 text-sm leading-relaxed mb-4">
-              At <strong class="text-white">AI-Technocrats</strong>, we believe technology should be intelligent, resilient, and accessible. From training predictive machine learning models like linear regression and energy forecasting systems, to automating complex networks with Python, we craft tools that solve real-world problems.
-            </p>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              Whether you're a startup seeking automation, a student exploring AI models, or a tech enthusiast eager to collaborate—our doors are open.
-            </p>
-          </div>
-          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
-            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-xs">Python Automation</span>
-            <span class="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-300 text-xs">Machine Learning</span>
-            <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs">Socket Networking</span>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-xs">Full-Stack AI</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-          <div class="glass-card rounded-3xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mb-4">
-              <i class="fa-solid fa-robot text-cyan-400 text-lg"></i>
-            </div>
-            <h4 class="font-display text-lg font-bold text-white mb-2">Machine Learning &amp; AI</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              Designing regression models, predictive analytics engines, and intelligent data pipelines that transform raw data into clear decisions.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-4">
-              <i class="fa-brands fa-python text-violet-400 text-lg"></i>
-            </div>
-            <h4 class="font-display text-lg font-bold text-white mb-2">Python Engineering</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              High-efficiency scripting, backend APIs, algorithmic problem solving, and end-to-end workflow automation powered by Python.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center mb-4">
-              <i class="fa-solid fa-network-wired text-indigo-400 text-lg"></i>
-            </div>
-            <h4 class="font-display text-lg font-bold text-white mb-2">Network Architecture</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              Resilient topologies, socket telemetry, routing automation, and low-latency packet diagnostics built for high availability.
-            </p>
-          </div>
-
-          <div class="glass-card rounded-3xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mb-4">
-              <i class="fa-solid fa-microphone-lines text-emerald-400 text-lg"></i>
-            </div>
-            <h4 class="font-display text-lg font-bold text-white mb-2">Community &amp; Tech Hosting</h4>
-            <p class="text-slate-400 text-sm leading-relaxed">
-              Leading live developer showcases, technical workshops, and collaborative hackathons that turn complex concepts into shared wins.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ANALYTICS SECTION -->
-    <section id="analytics" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="text-cyan-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Telemetry &amp; Benchmarks</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">System <span class="text-gradient">Analytics</span></h2>
-        </div>
-        <div class="inline-flex rounded-xl bg-white/5 border border-white/10 p-1">
-          <button id="chart-mode-sprint" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 cursor-pointer">Sprint Cycles</button>
-          <button id="chart-mode-annual" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition cursor-pointer">Annual Growth</button>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <h3 class="font-display text-lg font-bold text-white">Model Accuracy &amp; Throughput</h3>
-              <p class="text-xs text-slate-400">Validation R² &amp; inference efficiency across iterations</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">+18.4% Gain</span>
-          </div>
-          <div class="relative h-64 sm:h-72">
-            <canvas id="accuracyChart"></canvas>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7">
-          <div class="mb-4">
-            <h3 class="font-display text-lg font-bold text-white">Domain Workload Allocation</h3>
-            <p class="text-xs text-slate-400">Distribution of active engineering initiatives</p>
-          </div>
-          <div class="relative h-64 sm:h-72 flex items-center justify-center">
-            <canvas id="allocationChart"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ML LAB SECTION (Linear Regression & Energy Forecasting) -->
-    <section id="ml-lab" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-violet-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Interactive Neural Sandbox</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Linear Regression &amp; <span class="text-gradient">Energy ML Lab</span></h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-2">
-          Click anywhere inside the plot to add data points or tune compute &amp; training parameters to watch Ordinary Least Squares (OLS) fit energy load in real time.
-        </p>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-7 glass-card rounded-3xl p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-mono text-cyan-300">OLS_REGRESSOR // Y = mX + b</span>
-            <button id="ml-reset-btn" type="button" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 transition cursor-pointer">
-              <i class="fa-solid fa-rotate-left mr-1"></i>Reset Points
-            </button>
-          </div>
-          <canvas id="ml-canvas" width="640" height="360" class="w-full h-auto rounded-2xl bg-[#050816]/90 border border-white/10 cursor-crosshair"></canvas>
-          <p class="text-[11px] text-slate-400 mt-2.5">
-            <i class="fa-solid fa-circle-info text-cyan-400 mr-1"></i>Tip: Click on the canvas to inject custom telemetry observations.
-          </p>
-        </div>
-
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-5">
-          <div>
-            <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span class="text-slate-300">Compute Load Factor (X)</span>
-              <span id="val-compute" class="text-cyan-400 font-mono">65%</span>
-            </div>
-            <input id="slider-compute" type="range" min="10" max="100" value="65" class="w-full cursor-pointer" />
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span class="text-slate-300">Noise / Variance Tolerance</span>
-              <span id="val-noise" class="text-violet-400 font-mono">12%</span>
-            </div>
-            <input id="slider-noise" type="range" min="2" max="35" value="12" class="w-full cursor-pointer" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-              <div class="text-[11px] uppercase tracking-wider text-slate-400">Predicted Load</div>
-              <div id="ml-pred-load" class="font-display text-xl font-bold text-cyan-300 mt-1">142.8 kW</div>
-            </div>
-            <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5">
-              <div class="text-[11px] uppercase tracking-wider text-slate-400">Model R² Score</div>
-              <div id="ml-r2-score" class="font-display text-xl font-bold text-emerald-400 mt-1">0.942</div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-gradient-to-br from-cyan-500/10 to-violet-600/10 border border-cyan-400/20 p-4 text-xs font-mono text-slate-300 space-y-1">
-            <div>Slope (m): <span id="ml-slope" class="text-cyan-300">1.84</span></div>
-            <div>Intercept (b): <span id="ml-intercept" class="text-violet-300">23.10</span></div>
-            <div>Sample Count (n): <span id="ml-count" class="text-white">12</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. COLLABORATE SECTION -->
-    <section id="collab" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 space-y-5">
-          <span class="text-cyan-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Partner With Us</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Start a <span class="text-gradient">Collaboration</span></h2>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Building an AI pipeline, automating enterprise network infrastructure, or organizing a technical event? Send us a brief and our specialists will respond.
-          </p>
-          <div class="glass-card rounded-2xl p-5 space-y-3 text-sm text-slate-300">
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-bolt text-cyan-400 w-5"></i>
-              <span>Custom Python &amp; Machine Learning Prototypes</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-server text-violet-400 w-5"></i>
-              <span>Network Automation &amp; Telemetry Dashboards</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <i class="fa-solid fa-chalkboard-user text-emerald-400 w-5"></i>
-              <span>Workshops, Talks &amp; Technical Hosting</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
-          <form id="collab-form" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
-                <input id="collab-name" type="text" required placeholder="Alex Rivera" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address *</label>
-                <input id="collab-email" type="email" required placeholder="alex@company.io" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Focus Area</label>
-              <select id="collab-track" class="w-full px-4 py-2.5 rounded-xl bg-[#0B1120] border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white">
-                <option value="Machine Learning & AI">Machine Learning &amp; AI</option>
-                <option value="Python Automation">Python Automation</option>
-                <option value="Networking & Infrastructure">Networking &amp; Infrastructure</option>
-                <option value="Event / Workshop Hosting">Event / Workshop Hosting</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Project Brief *</label>
-              <textarea id="collab-brief" rows="4" required placeholder="Tell us about your goals, timeline, and technical stack..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white"></textarea>
-            </div>
-            <button type="submit" class="btn-glow w-full sm:w-auto px-7 py-3 rounded-xl text-white font-semibold text-sm cursor-pointer">
-              <i class="fa-solid fa-paper-plane mr-2"></i>Send Collaboration Request
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. FEEDBACK SECTION -->
-    <section id="feedback" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-violet-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Community Signal</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Developer <span class="text-gradient">Feedback</span></h2>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6">
-          <h3 class="font-display text-lg font-bold text-white mb-4">Leave a Review</h3>
-          <form id="feedback-form" class="space-y-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Name *</label>
-              <input id="fb-name" type="text" required placeholder="Jordan Lee" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Rating</label>
-              <select id="fb-rating" class="w-full px-4 py-2.5 rounded-xl bg-[#0B1120] border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white">
-                <option value="5">5 Stars — Exceptional</option>
-                <option value="4">4 Stars — Strong</option>
-                <option value="3">3 Stars — Solid</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Comment *</label>
-              <textarea id="fb-comment" rows="3" required placeholder="Share your experience with AI-Technocrats..." class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white"></textarea>
-            </div>
-            <button type="submit" class="btn-glow w-full py-2.5 rounded-xl text-white font-semibold text-sm cursor-pointer">
-              Post Feedback
-            </button>
-          </form>
-        </div>
-
-        <div id="feedback-list" class="lg:col-span-7 grid sm:grid-cols-2 gap-4"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="relative z-10 border-t border-white/10 bg-[#050816]/90 py-8 px-4 sm:px-6 lg:px-8 mt-12">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div>&copy; <span id="footer-year">2026</span> <strong class="text-slate-200">AI-TECHNOCRATS</strong>. Intelligent Systems, Python &amp; Networking.</div>
-      <div class="flex items-center gap-4">
-        <a href="#home" class="hover:text-cyan-400 transition">Home</a>
-        <a href="#team" class="hover:text-cyan-400 transition">Team</a>
-        <a href="#ml-lab" class="hover:text-cyan-400 transition">ML Lab</a>
-        <a href="#collab" class="hover:text-cyan-400 transition">Collaborate</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ADMIN MODAL -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
-    <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 max-h-[90vh] overflow-y-auto border border-violet-400/30">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <span class="text-xs uppercase tracking-widest text-violet-400 font-semibold">Command Console</span>
-          <h3 class="font-display text-2xl font-bold text-white">AI-Technocrats Admin</h3>
-        </div>
-        <button id="close-admin-btn" type="button" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div id="admin-auth-view" class="space-y-4">
-        <p class="text-sm text-slate-300">Enter passcode (<code class="text-cyan-300">admin123</code>) or use instant demo access to manage team members and inspect collaboration inquiries.</p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <input id="admin-pass-input" type="password" placeholder="Enter admin passcode..." class="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white focus:border-violet-400/50 focus:outline-none" />
-          <button id="admin-login-btn" type="button" class="btn-glow px-5 py-2.5 rounded-xl text-white text-sm font-semibold cursor-pointer">Unlock</button>
-          <button id="admin-demo-btn" type="button" class="px-5 py-2.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/40 text-violet-200 text-sm font-semibold cursor-pointer">Demo Unlock</button>
-        </div>
-      </div>
-
-      <div id="admin-dashboard-view" class="hidden space-y-6">
-        <form id="add-member-form" class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Add Team Member</div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <input id="new-member-name" type="text" required placeholder="Full Name" class="px-3.5 py-2 rounded-xl bg-[#050816] border border-white/10 text-sm text-white" />
-            <input id="new-member-role" type="text" required placeholder="Role Title (e.g. AI Engineer)" class="px-3.5 py-2 rounded-xl bg-[#050816] border border-white/10 text-sm text-white" />
-          </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <select id="new-member-category" class="px-3.5 py-2 rounded-xl bg-[#050816] border border-white/10 text-sm text-white">
-              <option value="developer">Developer</option>
-              <option value="python">Python &amp; AI</option>
-              <option value="networking">Networking</option>
-              <option value="host">Host &amp; Creator</option>
-            </select>
-            <input id="new-member-skills" type="text" required placeholder="Skills (comma-separated)" class="px-3.5 py-2 rounded-xl bg-[#050816] border border-white/10 text-sm text-white" />
-          </div>
-          <button type="submit" class="btn-glow px-4 py-2 rounded-xl text-white text-xs font-semibold cursor-pointer">
-            <i class="fa-solid fa-plus mr-1"></i>Add Member
-          </button>
-        </form>
-
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Active Team Roster</h4>
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8
