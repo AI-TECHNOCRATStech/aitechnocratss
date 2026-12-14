@@ -1,14 +1,19 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI-TECHNOCRATS | Intelligent Systems, Python &amp; Networking</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Chart.js (with graceful fallback handled in JS) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
   <script>
@@ -19,6 +24,20 @@
             fontFamily: {
               sans: ['Inter', 'system-ui', 'sans-serif'],
               display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              obsidian: '#050816',
+              midnight: '#0B1120',
+            },
+            animation: {
+              'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-8px)' }
+              }
             }
           }
         }
@@ -27,19 +46,23 @@
   </script>
 
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
+    /* Base Dark Futuristic Theme */
     html, body {
       background-color: #050816;
       color: #F1F5F9;
-      min-height: 100vh;
       overflow-x: hidden;
       margin: 0;
       padding: 0;
     }
+
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #050816; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #06B6D4, #8B5CF6); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #06B6D4, #8B5CF6);
+      border-radius: 9999px;
+    }
 
+    /* Non-blocking animated neural background canvas */
     #neural-canvas {
       position: fixed;
       inset: 0;
@@ -48,6 +71,8 @@
       z-index: 0;
       pointer-events: none;
     }
+
+    /* Ambient Glow Blobs */
     .ambient-glow {
       position: fixed;
       border-radius: 50%;
@@ -56,30 +81,37 @@
       z-index: 0;
       pointer-events: none;
     }
+
+    /* Glassmorphism Cards */
     .glass-card {
-      background: rgba(11, 17, 32, 0.78);
+      background: rgba(11, 17, 32, 0.68);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .glass-card:hover {
-      border-color: rgba(34, 211, 238, 0.4);
-      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.16);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 12px 40px rgba(6, 182, 212, 0.14);
     }
+
     .glass-nav {
-      background: rgba(5, 8, 22, 0.88);
+      background: rgba(5, 8, 22, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+
+    /* Glowing Gradient Typography */
     .text-gradient {
       background: linear-gradient(135deg, #22D3EE 0%, #818CF8 50%, #C084FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+
+    /* Primary Glow Button */
     .btn-glow {
       background: linear-gradient(135deg, #06B6D4 0%, #6366F1 55%, #8B5CF6 100%);
       box-shadow: 0 0 22px rgba(99, 102, 241, 0.38);
@@ -89,29 +121,50 @@
       transform: translateY(-2px);
       box-shadow: 0 0 32px rgba(6, 182, 212, 0.55);
     }
+
+    /* Always visible fallback safe reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-animate {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .reveal-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Filter Pill Active State */
     .pill-active {
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.28), rgba(139, 92, 246, 0.28)) !important;
-      border-color: rgba(34, 211, 238, 0.65) !important;
+      border-color: rgba(34, 211, 238, 0.6) !important;
       color: #FFFFFF !important;
     }
-    input[type="range"] { accent-color: #22D3EE; }
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
+  <!-- Animated Neural Network Canvas -->
   <canvas id="neural-canvas"></canvas>
-  <div class="ambient-glow w-96 h-96 bg-cyan-500 top-[-10%] left-[-8%]"></div>
-  <div class="ambient-glow w-[28rem] h-[28rem] bg-violet-600 bottom-[10%] right-[-10%]"></div>
-  <div class="ambient-glow w-80 h-80 bg-indigo-500 top-[45%] left-[35%]"></div>
 
+  <!-- Ambient Glow Blobs -->
+  <div class="ambient-glow w-96 h-96 bg-cyan-500 top-[-10%] left-[-8%] animate-pulse-slow"></div>
+  <div class="ambient-glow w-[28rem] h-[28rem] bg-violet-600 bottom-[10%] right-[-10%] animate-pulse-slow"></div>
+  <div class="ambient-glow w-80 h-80 bg-indigo-500 top-[45%] left-[35%] animate-pulse-slow"></div>
+
+  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
   <!-- 1. STICKY NAVBAR -->
   <header class="glass-nav fixed top-0 left-0 right-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Custom Glowing SVG AI Logo -->
       <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AI-Technocrats Logo">
             <defs>
               <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#22D3EE" />
@@ -126,6 +179,7 @@
             <line x1="20" y1="11" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
             <line x1="12" y1="24" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
             <line x1="28" y1="24" x2="20" y2="20" stroke="url(#logoGrad)" stroke-width="1.5" />
+            <line x1="12" y1="24" x2="28" y2="24" stroke="url(#logoGrad)" stroke-width="1" stroke-dasharray="2 2" />
           </svg>
         </div>
         <div>
@@ -134,6 +188,7 @@
         </div>
       </a>
 
+      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#home" class="hover:text-cyan-400 transition-colors">Home</a>
         <a href="#team" class="hover:text-cyan-400 transition-colors">Team</a>
@@ -144,18 +199,20 @@
         <a href="#feedback" class="hover:text-cyan-400 transition-colors">Feedback</a>
       </nav>
 
+      <!-- Admin & Mobile Menu Controls -->
       <div class="flex items-center gap-3">
-        <button id="nav-admin-btn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/40 text-xs font-semibold text-slate-200 transition-all cursor-pointer">
+        <button id="nav-admin-btn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-violet-500/20 border border-white/10 hover:border-violet-400/40 text-xs font-semibold text-slate-200 transition-all">
           <i class="fa-solid fa-lock text-violet-400"></i>
           <span>Admin</span>
         </button>
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-400 cursor-pointer">
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-400">
           <i class="fa-solid fa-bars text-lg"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#050816]/95">
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-white/10 bg-[#050816]/95 backdrop-blur-xl">
       <div class="flex flex-col gap-2 text-sm font-medium text-slate-300">
         <a href="#home" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Home</a>
         <a href="#team" class="mobile-link px-3 py-2 rounded-lg hover:bg-white/5 hover:text-cyan-400">Team Members</a>
@@ -174,20 +231,21 @@
     <!-- 2. HERO SECTION -->
     <section id="home" class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-4xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium tracking-wide mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-medium tracking-wide mb-6 animate-float">
           <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
           Intelligent Systems &bull; Python Engineering &bull; Networking
         </div>
 
         <h1 class="font-display font-bold tracking-tight leading-[1.15] mb-6">
           <span class="block text-2xl sm:text-3xl font-medium text-slate-300 tracking-wide mb-2">Welcome to :</span>
-          <span class="text-4xl sm:text-6xl lg:text-7xl text-gradient">AI-TECHNOCRATS</span>
+          <span class="text-4xl sm:text-6xl lg:text-7xl text-gradient drop-shadow-[0_0_28px_rgba(34,211,238,0.3)]">AI-TECHNOCRATS</span>
         </h1>
 
         <p class="text-base sm:text-xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-10">
           Architecting intelligent systems, automating networks, and pushing the boundaries of Python &amp; Machine Learning. A futuristic collective building real-world solutions with precision and creativity.
         </p>
 
+        <!-- Hero CTA Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
           <a href="#team" class="btn-glow w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
             <i class="fa-solid fa-users"></i>
@@ -203,13 +261,14 @@
           </a>
         </div>
 
+        <!-- Animated Stats Bar -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
           <div class="glass-card rounded-2xl p-5 text-center">
-            <div class="font-display text-3xl sm:text-4xl font-bold text-cyan-400">24+</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-cyan-400" data-count="24">24+</div>
             <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Active Projects</div>
           </div>
           <div class="glass-card rounded-2xl p-5 text-center">
-            <div class="font-display text-3xl sm:text-4xl font-bold text-indigo-400">14+</div>
+            <div class="font-display text-3xl sm:text-4xl font-bold text-indigo-400" data-count="14">14+</div>
             <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Models Deployed</div>
           </div>
           <div class="glass-card rounded-2xl p-5 text-center">
@@ -224,23 +283,90 @@
       </div>
     </section>
 
-    <!-- 3. TEAM / MEMBERS SECTION (With Built-In Default Cards + Live Filter) -->
-    <section id="team" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <!-- 3. TEAM / MEMBERS SECTION (Directly AFTER Hero, BEFORE About Us) -->
+    <section id="team" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <span class="text-violet-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">The Minds Behind The Code</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Meet Our <span class="text-gradient">Technocrats</span></h2>
         </div>
 
+        <!-- Search Input -->
         <div class="relative w-full lg:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
           <input id="team-search" type="text" placeholder="Search member, role, or skill..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 focus:border-cyan-400/50 focus:outline-none text-sm text-white placeholder-slate-400" />
         </div>
       </div>
 
+      <!-- Role Filter Pills -->
       <div id="role-filter-pills" class="flex flex-wrap gap-2 mb-8">
-        <button type="button" data-filter="all" class="filter-pill pill-active px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition cursor-pointer">All Members</button>
-        <button type="button" data-filter="developer" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition cursor-pointer">Developer</button>
-        <button type="button" data-filter="python" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition cursor-pointer">Python &amp; AI</button>
-        <button type="button" data-filter="networking" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition cursor-pointer">Networking</button>
-        <button type="button" data-filter="host" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition cursor-pointer">Host &amp; Creator</button>
+        <button type="button" data-filter="all" class="filter-pill pill-active px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition">All Members</button>
+        <button type="button" data-filter="developer" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition">Developer</button>
+        <button type="button" data-filter="python" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition">Python &amp; AI</button>
+        <button type="button" data-filter="networking" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition">Networking</button>
+        <button type="button" data-filter="host" class="filter-pill px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:border-cyan-400/40 transition">Host &amp; Creator</button>
+      </div>
+
+      <!-- Dynamic Team Grid -->
+      <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 4. ABOUT US / BIO SECTION (After Team) -->
+    <section id="about" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+      <div class="text-center mb-12">
+        <span class="text-cyan-400 font-display text-xs uppercase tracking-[0.25em] font-semibold">Who We Are</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">About <span class="text-gradient">AI-TECHNOCRATS</span></h2>
+        <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+          Founded by passionate innovators, AI-Technocrats unites full-stack developers, Python programming specialists, network engineers, and creative hosts under one roof to turn ambitious ideas into scalable, intelligent reality.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Mission Card -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/30 flex items-center justify-center mb-5">
+              <i class="fa-solid fa-microchip text-cyan-300 text-xl"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-3">Our Vision &amp; Mission</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-4">
+              At <strong class="text-white">AI-Technocrats</strong>, we believe technology should be intelligent, resilient, and accessible. From training predictive machine learning models like linear regression and energy forecasting systems, to automating complex networks with Python, we craft tools that solve real-world problems.
+            </p>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Whether you're a startup seeking automation, a student exploring AI models, or a tech enthusiast eager to collaborate—our doors are open.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-300 text-xs">Python Automation</span>
+            <span class="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-300 text-xs">Machine Learning</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/20 text-indigo-300 text-xs">Socket Networking</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/20 text-emerald-300 text-xs">Full-Stack AI</span>
+          </div>
+        </div>
+
+        <!-- 4 Core Pillar Cards -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="glass-card rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-robot text-cyan-400 text-lg"></i>
+            </div>
+            <h4 class="font-display text-lg font-bold text-white mb-2">Machine Learning &amp; AI</h4>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Designing regression models, predictive analytics engines, and intelligent data pipelines that transform raw data into clear decisions.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-4">
+              <i class="fa-brands fa-python text-violet-400 text-lg"></i>
+            </div>
+            <h4 class="font-display text-lg font-bold text-white mb-2">Python Engineering</h4>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              High-efficiency scripting, backend APIs, algorithmic problem solving, and end-to-end workflow automation powered by Python.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6">
+            <div class="w-11 h-11
