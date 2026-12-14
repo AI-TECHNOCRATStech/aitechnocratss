@@ -5,11 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ai-Technocrats | Intelligent Future, Engineered Today</title>
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js CDN -->
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -21,12 +21,6 @@
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
             display: ['Space Grotesk', 'sans-serif'],
-          },
-          colors: {
-            aiDark: '#050816',
-            aiCyan: '#22d3ee',
-            aiViolet: '#8b5cf6',
-            aiBlue: '#3b82f6',
           }
         }
       }
@@ -34,47 +28,48 @@
   </script>
 
   <style>
-    /* Base styling */
+    /* Pure CSS dark AI-themed gradient background (NO canvas, NO fixed overlays) */
     body {
-      background-color: #050816;
+      min-height: 100vh;
+      margin: 0;
       color: #e2e8f0;
       font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(34, 211, 238, 0.18), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.18), transparent 42%),
+        linear-gradient(160deg, #040714 0%, #090e24 45%, #060a1b 100%);
+      background-attachment: fixed;
       overflow-x: hidden;
     }
 
-    /* Animated Neural Canvas Background */
-    #neural-bg {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: -1;
-      background: radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.14), transparent 40%),
-                  radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.12), transparent 40%),
-                  radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.14), transparent 45%),
-                  #050816;
+    /* Guarantee every interactive element receives clicks normally */
+    a, button, input, select, textarea {
+      pointer-events: auto;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Glassmorphism utility */
+    /* Glassmorphism cards */
     .glass {
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
     }
 
     .glass-hover {
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .glass-hover:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: rgba(34, 211, 238, 0.45);
-      box-shadow: 0 14px 40px rgba(34, 211, 238, 0.14);
+      box-shadow: 0 14px 36px rgba(34, 211, 238, 0.14);
     }
 
-    /* Neon Gradient Text */
+    /* Neon gradient text */
     .gradient-text {
       background: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa);
       -webkit-background-clip: text;
@@ -82,274 +77,300 @@
       background-clip: text;
     }
 
-    /* Glow button */
+    /* Primary neon button */
     .btn-neon {
       background: linear-gradient(135deg, #06b6d4, #6366f1);
-      box-shadow: 0 0 22px rgba(34, 211, 238, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-neon:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 32px rgba(139, 92, 246, 0.55);
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.5);
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #050816;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #22d3ee, #8b5cf6);
-      border-radius: 9999px;
-    }
-
-    /* Toast animation */
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(16px); }
+    /* Toast notification */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .toast-enter {
-      animation: slideUpFade 0.28s ease forwards;
+    .toast-anim {
+      animation: fadeUp 0.25s ease forwards;
     }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-  <!-- Animated Neural Network Canvas -->
-  <canvas id="neural-bg"></canvas>
+  <!-- Main Content Wrapper -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16 sm:space-y-24">
 
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none px-3 sm:px-0"></div>
-
-  <!-- Back to Top Button -->
-  <button id="back-to-top" aria-label="Back to top"
-    class="fixed bottom-5 left-5 z-40 hidden p-3 rounded-full glass border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/20 transition shadow-lg">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
-
-  <!-- ================= HEADER & NAVIGATION ================= -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-700/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <!-- ================= 1) HERO, CUSTOM SVG AI LOGO & ABOUT US ================= -->
+    <section id="about" class="text-center space-y-8">
       <!-- Custom SVG AI Logo -->
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/40 flex items-center justify-center shadow-lg shadow-cyan-500/15 group-hover:scale-105 transition">
-          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="flex flex-col items-center justify-center gap-4">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-400/45 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ai-Technocrats Logo">
             <defs>
-              <linearGradient id="aiLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="aiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#22d3ee" />
                 <stop offset="50%" stop-color="#60a5fa" />
                 <stop offset="100%" stop-color="#a78bfa" />
               </linearGradient>
             </defs>
-            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#aiLogoGrad)" stroke-width="3" fill="rgba(15,23,42,0.75)" />
-            <circle cx="32" cy="20" r="3.2" fill="#22d3ee" />
-            <circle cx="20" cy="40" r="3.2" fill="#60a5fa" />
-            <circle cx="44" cy="40" r="3.2" fill="#a78bfa" />
-            <circle cx="32" cy="33" r="4" fill="url(#aiLogoGrad)" />
-            <path d="M32 20L32 33M20 40L32 33M44 40L32 33M20 40L44 40" stroke="url(#aiLogoGrad)" stroke-width="2" stroke-linecap="round" />
+            <polygon points="32,4 56,18 56,46 32,60 8,46 8,18" stroke="url(#aiGrad)" stroke-width="3" fill="rgba(15,23,42,0.8)" />
+            <circle cx="32" cy="19" r="3.4" fill="#22d3ee" />
+            <circle cx="20" cy="41" r="3.4" fill="#60a5fa" />
+            <circle cx="44" cy="41" r="3.4" fill="#a78bfa" />
+            <circle cx="32" cy="33" r="4.5" fill="url(#aiGrad)" />
+            <path d="M32 19L32 33M20 41L32 33M44 41L32 33M20 41L44 41" stroke="url(#aiGrad)" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </div>
-        <div>
-          <span class="font-display font-bold text-lg sm:text-xl tracking-tight gradient-text">Ai-Technocrats</span>
-          <p class="text-[10px] text-slate-400 leading-none tracking-widest uppercase">AI • Python • Networking</p>
-        </div>
-      </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#home" class="hover:text-cyan-300 transition">Home</a>
-        <a href="#about" class="hover:text-cyan-300 transition">About Us</a>
-        <a href="#team" class="hover:text-cyan-300 transition">Team</a>
-        <a href="#analytics" class="hover:text-cyan-300 transition">AI Lab & Analytics</a>
-        <a href="#projects" class="hover:text-cyan-300 transition">Projects</a>
-        <a href="#collab" class="hover:text-cyan-300 transition">Collab</a>
-        <a href="#admin" class="px-3 py-1.5 rounded-lg bg-violet-500/15 border border-violet-400/35 text-violet-200 hover:bg-violet-500/25 transition">Admin Panel</a>
-      </nav>
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-400/30 text-xs sm:text-sm text-cyan-200">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          AI • Machine Learning • Python • Networking
+        </span>
+      </div>
 
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800/70 transition">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden glass border-t border-slate-700/40 px-4 py-3 space-y-2 text-sm">
-      <a href="#home" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Home</a>
-      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">About Us</a>
-      <a href="#team" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Team</a>
-      <a href="#analytics" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">AI Lab & Analytics</a>
-      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Projects</a>
-      <a href="#collab" class="block py-2 px-3 rounded-lg hover:bg-slate-800/70 text-slate-200 mobile-link">Collab</a>
-      <a href="#admin" class="block py-2 px-3 rounded-lg bg-violet-500/20 text-violet-200 border border-violet-400/30 mobile-link">Admin Panel</a>
-    </div>
-  </header>
-
-  <main>
-    <!-- ================= HERO SECTION ================= -->
-    <section id="home" class="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto text-center">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-cyan-400/30 text-xs sm:text-sm text-cyan-200 mb-6">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-          Next-Gen Collective of AI Builders & Python Engineers
-        </div>
-
-        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight mb-6">
-          Welcome to <span class="gradient-text">Ai-Technocrats</span>
+      <div class="max-w-3xl mx-auto space-y-4">
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+          <span class="gradient-text">Ai-Technocrats</span>
         </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          We are a passionate collective of developers, Python programmers, networking specialists, and AI creators building intelligent software, machine learning models, and automated systems that solve real-world problems.
+        </p>
+      </div>
 
-        <p class="max-w-3xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-10">
-          We are a passionate collective of developers, Python engineers, networking specialists, and AI creators building intelligent solutions—turning real-world challenges into smart software, machine learning models, and automated systems.
+      <!-- About Us: Mission & Vision Cards -->
+      <div class="grid md:grid-cols-2 gap-5 text-left max-w-5xl mx-auto pt-2">
+        <div class="glass glass-hover rounded-2xl p-6 border-l-4 border-cyan-400">
+          <h2 class="font-display text-xl font-bold text-white mb-2">About Us & Mission</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Ai-Technocrats bridges innovation with hands-on engineering. Our mission is to empower learners and builders through clean Python architectures, practical AI/ML tools, and reliable computer networking solutions.
+          </p>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-6 border-l-4 border-violet-400">
+          <h2 class="font-display text-xl font-bold text-white mb-2">Our Vision</h2>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            To cultivate a collaborative tech ecosystem where creative minds unite to push the boundaries of Artificial Intelligence, predictive analytics, and intelligent automation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div id="stat-members" class="font-display text-3xl font-bold gradient-text">6</div>
+          <div class="text-xs text-slate-400 mt-1">Core Members</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">18+</div>
+          <div class="text-xs text-slate-400 mt-1">AI / ML Models</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">25+</div>
+          <div class="text-xs text-slate-400 mt-1">Python & Net Tools</div>
+        </div>
+        <div class="glass rounded-2xl p-4 sm:p-5">
+          <div class="font-display text-3xl font-bold gradient-text">Open</div>
+          <div class="text-xs text-slate-400 mt-1">Global Collabs</div>
+        </div>
+      </div>
+
+      <!-- Simple inline quick-jump buttons (NOT a navbar) -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="#team" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white btn-neon">Meet the Team</a>
+        <a href="#ml-project" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/15 transition">Bill Predictor ML</a>
+        <a href="#collab" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-violet-400/35 text-violet-200 hover:bg-violet-500/15 transition">Collab With Us</a>
+        <a href="#admin" class="px-5 py-2.5 rounded-xl font-semibold text-sm glass border border-slate-500/40 text-slate-200 hover:bg-slate-800/60 transition">Admin Panel</a>
+      </div>
+    </section>
+
+    <!-- ================= 2) TEAM MEMBERS DIRECTORY ================= -->
+    <section id="team" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Core Collective</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Our <span class="gradient-text">Team Members</span></h2>
+          <p class="text-slate-400 text-sm mt-1">Click Email, Call, or WhatsApp on any card to connect directly.</p>
+        </div>
+        <div class="w-full md:w-72">
+          <input id="team-search" type="text" placeholder="Search member or skill..."
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-600/60 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 transition" />
+        </div>
+      </div>
+
+      <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ================= 3) ANALYTICS SECTION (CHART.JS) ================= -->
+    <section id="analytics" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Data Insights</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Skills & <span class="gradient-text">Analytics</span></h2>
+        <p class="text-slate-400 text-sm mt-2">Interactive bar and doughnut charts visualizing team contributions and tech stack distribution.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-white mb-1">Team Project Impact</h3>
+          <p class="text-xs text-slate-400 mb-4">Contribution score across current members</p>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 sm:p-6">
+          <h3 class="font-display font-semibold text-white mb-1">Core Tech Stack Breakdown</h3>
+          <p class="text-xs text-slate-400 mb-4">Focus across Python, AI/ML, Networking & Web Dev</p>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="pieChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4) LIVE ML PROJECT: ELECTRICITY BILL PREDICTOR ================= -->
+    <section id="ml-project" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Machine Learning Lab</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Electricity Bill <span class="gradient-text">Predictor</span></h2>
+        <p class="text-slate-400 text-sm mt-2">Live Linear Regression model (y = mx + b) trained using Ordinary Least Squares.</p>
+      </div>
+
+      <div class="glass rounded-3xl p-6 sm:p-8 border border-cyan-400/25">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <label for="units-input" class="block text-xs font-medium text-slate-300 mb-1.5">Units Consumed (kWh)</label>
+              <input id="units-input" type="number" min="0" max="2500" value="250"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-900/85 border border-slate-600/60 text-white focus:outline-none focus:border-cyan-400 transition" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+                <label for="factor-input">Tariff / Appliance Multiplier</label>
+                <span id="factor-label" class="text-cyan-300 font-semibold">1.00x</span>
+              </div>
+              <input id="factor-input" type="range" min="0.8" max="1.6" step="0.05" value="1.0"
+                class="w-full accent-cyan-400 cursor-pointer" />
+            </div>
+
+            <button id="predict-btn" type="button" class="w-full py-3 rounded-xl font-semibold text-white btn-neon">
+              Predict Bill
+            </button>
+
+            <div class="rounded-2xl bg-slate-900/80 border border-slate-700/60 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Estimated Monthly Bill</span>
+                <span id="usage-tier" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">Moderate</span>
+              </div>
+              <div id="predicted-bill" class="font-display text-3xl font-bold gradient-text">₹0.00</div>
+              <p id="regression-formula" class="text-[11px] text-slate-400 font-mono">y = mx + b</p>
+              <div id="cost-breakdown" class="text-xs text-slate-300 pt-2 border-t border-slate-800 flex justify-between">
+                <span>Energy Charge: ₹0</span>
+                <span>Fixed Fee: ₹0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Regression Chart -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-slate-950/60 border border-slate-800 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">Linear Regression Fit (Units vs. Bill)</span>
+                <span class="text-xs text-cyan-300 font-mono">R² = <span id="r2-score">0.99</span></span>
+              </div>
+              <div class="relative h-72 sm:h-80">
+                <canvas id="regressionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5) COLLABORATION SECTION ================= -->
+    <section id="collab" class="max-w-3xl mx-auto">
+      <div class="glass rounded-3xl p-6 sm:p-10 text-center border border-cyan-400/25 space-y-5">
+        <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Work With Us</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold">Collaborate with <span class="gradient-text">Ai-Technocrats</span></h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          Have an AI/ML idea, Python networking project, or hackathon invite? Reach out to us directly via email.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <a href="#projects" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-white btn-neon text-center">
-            Explore Projects
-          </a>
-          <a href="#collab" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold glass border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/15 transition text-center">
-            Collaborate With Us
-          </a>
+        <div class="inline-block px-5 py-2.5 rounded-xl bg-slate-900/85 border border-cyan-400/35 font-mono text-sm sm:text-base text-cyan-300 break-all">
+          astrontt8@gmail.com
         </div>
 
-        <!-- Quick Stats Counters -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
-          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
-            <div id="stat-members" class="font-display text-3xl sm:text-4xl font-bold gradient-text">6</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Core Members</div>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
-            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">18+</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">AI / ML Models</div>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
-            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">25+</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Python & Net Tools</div>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-5 sm:p-6">
-            <div class="font-display text-3xl sm:text-4xl font-bold gradient-text">Open</div>
-            <div class="text-xs sm:text-sm text-slate-400 mt-1">Global Collaborations</div>
-          </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="mailto:astrontt8@gmail.com?subject=Collaboration%20with%20Ai-Technocrats"
+            class="px-6 py-3 rounded-xl font-semibold text-sm text-white btn-neon">
+            Send Email
+          </a>
+          <button id="copy-email-btn" type="button"
+            class="px-6 py-3 rounded-xl font-semibold text-sm bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 hover:bg-cyan-500/25 transition">
+            Copy Email
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= ABOUT US SECTION ================= -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Who We Are</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">About <span class="gradient-text">Ai-Technocrats</span></h2>
-          <p class="text-slate-300 text-sm sm:text-base">
-            Driven by curiosity and innovation, Ai-Technocrats bridges academic excellence with hands-on engineering across Artificial Intelligence, Machine Learning, Python Programming, and Computer Networking.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          <div class="glass glass-hover rounded-2xl p-6 sm:p-8 border-l-4 border-cyan-400">
-            <h3 class="font-display text-xl font-bold text-white mb-3">Our Mission</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              To empower learners, developers, and innovators by building practical AI tools, clean Python architectures, and resilient networking solutions that solve everyday problems efficiently.
-            </p>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-6 sm:p-8 border-l-4 border-violet-400">
-            <h3 class="font-display text-xl font-bold text-white mb-3">Our Vision</h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              To cultivate a collaborative tech ecosystem where creative minds unite to push the boundaries of Machine Learning, intelligent automation, and modern web engineering.
-            </p>
-          </div>
-        </div>
-
-        <!-- Focus Areas -->
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="glass glass-hover rounded-2xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
-            </div>
-            <h4 class="font-display font-bold text-white mb-1.5">Artificial Intelligence</h4>
-            <p class="text-xs sm:text-sm text-slate-400">Predictive analytics, smart assistants, and intelligent data-driven systems.</p>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center text-violet-300 mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/></svg>
-            </div>
-            <h4 class="font-display font-bold text-white mb-1.5">Machine Learning</h4>
-            <p class="text-xs sm:text-sm text-slate-400">Linear regression, classification pipelines, and real-time model visualization.</p>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-300 mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
-            </div>
-            <h4 class="font-display font-bold text-white mb-1.5">Python Programming</h4>
-            <p class="text-xs sm:text-sm text-slate-400">Automation suites, backend APIs, scripting, and rapid prototyping in Python.</p>
-          </div>
-          <div class="glass glass-hover rounded-2xl p-6">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 mb-4">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
-            </div>
-            <h4 class="font-display font-bold text-white mb-1.5">Networking & Automation</h4>
-            <p class="text-xs sm:text-sm text-slate-400">Socket programming, packet analysis, network security, and smart routing.</p>
-          </div>
-        </div>
+    <!-- ================= 6) ADMIN PANEL (PASSWORD: 6886) ================= -->
+    <section id="admin" class="max-w-5xl mx-auto space-y-6">
+      <div class="text-center">
+        <span class="text-violet-400 text-xs font-semibold uppercase tracking-widest">Special Access</span>
+        <h2 class="font-display text-3xl font-bold mt-1">Admin <span class="gradient-text">Panel</span></h2>
+        <p class="text-slate-400 text-sm mt-1">Enter password to add, edit, or remove team members live.</p>
       </div>
-    </section>
 
-    <!-- ================= TEAM SECTION ================= -->
-    <section id="team" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <!-- Locked View -->
+      <div id="admin-lock" class="glass rounded-3xl p-6 sm:p-8 max-w-md mx-auto text-center border border-violet-400/30 space-y-4">
+        <h3 class="font-display text-xl font-bold text-white">Unlock Admin Access</h3>
+        <form id="admin-login-form" class="space-y-3">
+          <input id="admin-password" type="password" placeholder="Enter 4-digit passcode" required
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-900/85 border border-slate-600/60 text-center tracking-widest text-white focus:outline-none focus:border-violet-400 transition" />
+          <button type="submit" class="w-full py-2.5 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-cyan-500 hover:opacity-95 transition">
+            Unlock
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Dashboard -->
+      <div id="admin-dashboard" class="hidden glass rounded-3xl p-6 sm:p-8 border border-violet-400/35 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/60 pb-4">
           <div>
-            <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Meet The Minds</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">Our <span class="gradient-text">Core Team</span></h2>
-            <p class="text-slate-400 text-sm mt-2">Connect directly with any member via Email, Call, or WhatsApp.</p>
+            <h3 class="font-display text-xl font-bold text-white">Team Manager</h3>
+            <p class="text-xs text-slate-400">Updates apply immediately and persist in localStorage.</p>
           </div>
-          <!-- Search / Filter Bar -->
-          <div class="w-full md:w-80">
-            <div class="relative">
-              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-              </svg>
-              <input id="team-search" type="text" placeholder="Search member or expertise..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl glass text-sm text-white placeholder-slate-400 border border-slate-600/50 focus:outline-none focus:border-cyan-400 transition" />
-            </div>
-          </div>
+          <button id="admin-logout-btn" type="button"
+            class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500/30 transition">
+            Lock Admin Panel
+          </button>
         </div>
 
-        <!-- Team Grid (Rendered dynamically via JS) -->
-        <div id="team-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-      </div>
-    </section>
-
-    <!-- ================= INTERACTIVE CHARTS & ANALYTICS ================= -->
-    <section id="analytics" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-cyan-400 text-xs font-semibold uppercase tracking-widest">Data Insights</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-3">AI Lab & <span class="gradient-text">Analytics</span></h2>
-          <p class="text-slate-300 text-sm sm:text-base">
-            Interactive visualizations tracking our team's expertise distribution, core technology stack, and model accuracy growth.
-          </p>
-        </div>
-
-        <div class="grid lg:grid-cols-3 gap-6">
-          <!-- Bar Chart -->
-          <div class="glass rounded-2xl p-5 sm:p-6">
-            <h3 class="font-display font-semibold text-white mb-1">Team Expertise & Contributions</h3>
-            <p class="text-xs text-slate-400 mb-4">Project impact score across members</p>
-            <div class="relative h-64">
-              <canvas id="barChart"></canvas>
-            </div>
+        <!-- Add / Edit Member Form -->
+        <form id="member-form" class="grid sm:grid-cols-2 gap-4 bg-slate-900/65 rounded-2xl p-5 border border-slate-700/60">
+          <input type="hidden" id="edit-member-id" />
+          <div class="sm:col-span-2 flex items-center justify-between">
+            <h4 id="member-form-title" class="font-display font-semibold text-cyan-300 text-sm">Add New Member</h4>
+            <button id="cancel-edit-btn" type="button" class="hidden text-xs text-slate-400 hover:text-white underline">Cancel Edit</button>
           </div>
+          <input id="m-name" type="text" required placeholder="Full Name"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-role" type="text" required placeholder="Role / Expertise"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-email" type="email" required placeholder="Email Address"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <input id="m-phone" type="text" required placeholder="Phone / WhatsApp (e.g. +919876543210)"
+            class="px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <textarea id="m-bio" rows="2" placeholder="Short bio..."
+            class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-slate-950/75 border border-slate-700 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+          <button id="save-member-btn" type="submit" class="sm:col-span-2 py-2.5 rounded-xl font-semibold text-white btn-neon text-sm">
+            Save Member
+          </button>
+        </form>
 
-          <!-- Doughnut / Pie Chart -->
-          <div class="glass rounded-2xl p-5 sm:p-6">
-            <h3 class="font-display font-semibold text-white mb-1">Tech Stack Breakdown</h3>
-            <p class="text-xs text-slate-400 mb-4">Focus across Python, AI/ML, Networking & Web</p>
-            <div class="relative h-64">
-              <canvas id="pieChart"></canvas>
-            </div>
-          </div>
+        <!-- Members Table -->
+        <div class="overflow-x-auto">
+          <table class="w-ful
